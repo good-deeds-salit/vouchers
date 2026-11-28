@@ -43,7 +43,7 @@ All vouchers live in `data/vouchers.json`; nothing is hard-coded in HTML or Java
 
 ## Availability and purchasing (after the fair)
 
-- `available` (whole number, 0 to `quantity`) is shown as "נותרו N שוברים", as "נותר שובר אחד" when 1, or as "המלאי אזל" when 0. A sold-out card is clearly darker and colourless, with readable text and a bright label; it keeps its place in the shuffled order and opens as usual. Its details also show "המלאי אזל" in the bottom footer, between the expiration date and the business phone. An offer without a valid `available` shows no stock label and **no purchase button**.
+- `available` (whole number, 0 to `quantity`) is shown as "נותרו N שוברים", as "נותר שובר אחד" when 1, or as "המלאי אזל" when 0. A sold-out card looks inactive: light grey with no shadow, grey text and prices, a faded ribbon and a medium-grey label; it keeps its place in the shuffled order and opens as usual. Its details also show "המלאי אזל" in the bottom footer, between the expiration date and the business phone. An offer without a valid `available` shows no stock label and **no purchase button**.
 - The details of a voucher that is not sold out show Mor's contact; available ones also have "לרכישה בוואטסאפ" at the bottom: a `wa.me` link with a prefilled message built from that offer's data (`js/purchase.js`; Mor's number is set there and in `index.html`). **Do not add emoji to the message:** WhatsApp's `wa.me` redirect turns them into a broken character (checked 28.11.2026). **Sold-out vouchers show neither.**
 - **It is a snapshot, not live synchronization.** Later sales do not change the site by themselves. Automatic synchronization is planned for next year (an issue in the private sales repository).
 
