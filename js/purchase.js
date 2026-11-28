@@ -27,7 +27,7 @@ export function purchaseMessage(voucher) {
   const business = oneLine(voucher.businessName, " – ");
   const offer = oneLine(voucher.offer, " ");
   return [
-    "היי מור 😊",
+    "היי מור,", // no emoji: WhatsApp's wa.me redirect turns emoji into a broken character (U+FFFD)
     "אשמח לרכוש שובר מדוכן המעשים הטובים.",
     business && `בית העסק: ${business}`,
     offer,

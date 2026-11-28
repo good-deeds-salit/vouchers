@@ -4,7 +4,7 @@ import { el, icon, nameElement, plainName } from "./dom.js";
 import { formatDate, phoneHref } from "./format.js";
 import { createOfferBlock } from "./offer.js";
 import { isValidWhatsAppUrl, isValidWebsiteUrl } from "./data.js";
-import { canBuy, isSoldOut } from "./availability.js";
+import { canBuy, isSoldOut, stockLabel } from "./availability.js";
 import { SELLER, contactUrl, purchaseUrl } from "./purchase.js";
 
 const ICONS = {
@@ -95,6 +95,13 @@ function buildMeta(voucher) {
   const expiry = el("div", "voucher-dialog__meta-item");
   expiry.append(el("dt", "", "בתוקף עד"), el("dd", "", formatDate(voucher.expirationDate)));
   list.append(expiry);
+  // Sold out: the label also stays in view at the bottom, between the expiration date and the business phone.
+  if (isSoldOut(voucher)) {
+    list.classList.add("voucher-dialog__meta--sold-out");
+    const stock = el("div", "voucher-dialog__meta-item voucher-dialog__meta-stock");
+    stock.append(el("dt", "visually-hidden", "מלאי"), el("dd", "", stockLabel(voucher)));
+    list.append(stock);
+  }
   if (voucher.phone) {
     const phone = el("a", "voucher-dialog__phone");
     phone.href = phoneHref(voucher.phone);

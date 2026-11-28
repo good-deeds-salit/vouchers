@@ -20,13 +20,13 @@ test("Mor's contact details", () => {
 test("the message is exactly the approved text with the selected offer's data", () => {
   assert.equal(
     purchaseMessage({ businessName: "עסק לדוגמה", offer: "הצעה לדוגמה", voucherValue: 1500, discountedPrice: 750 }),
-    ["היי מור 😊", "אשמח לרכוש שובר מדוכן המעשים הטובים.", "בית העסק: עסק לדוגמה", "הצעה לדוגמה", "שווי השובר: 1,500 ₪", "מחיר לרכישה: 750 ₪", "האם השובר עדיין זמין?"].join("\n"),
+    ["היי מור,", "אשמח לרכוש שובר מדוכן המעשים הטובים.", "בית העסק: עסק לדוגמה", "הצעה לדוגמה", "שווי השובר: 1,500 ₪", "מחיר לרכישה: 750 ₪", "האם השובר עדיין זמין?"].join("\n"),
   );
 });
 
 test("missing information leaves its line out", () => {
   const text = purchaseMessage({ businessName: "עסק", offer: "", discountedPrice: 0 });
-  assert.equal(text, ["היי מור 😊", "אשמח לרכוש שובר מדוכן המעשים הטובים.", "בית העסק: עסק", "האם השובר עדיין זמין?"].join("\n"));
+  assert.equal(text, ["היי מור,", "אשמח לרכוש שובר מדוכן המעשים הטובים.", "בית העסק: עסק", "האם השובר עדיין זמין?"].join("\n"));
   assert.ok(!/undefined|null|NaN/.test(text));
 });
 
@@ -45,6 +45,19 @@ test("every real offer: its link goes to Mor, decodes to its own message, and of
   }
   assert.notEqual(purchaseMessage(byId["v-016"]), purchaseMessage(byId["v-017"]));
   assert.ok(purchaseMessage(byId["v-024"]).includes("חבילת 3 מפגשים") && purchaseMessage(byId["v-024"]).includes("750 ₪"));
+});
+
+test("encoding: no emoji or broken character in any message, and every link decodes back to exactly its text", () => {
+  for (const v of vouchers) {
+    const text = purchaseMessage(v);
+    assert.ok(text.startsWith("היי מור,\n"), v.id);
+    // wa.me's redirect corrupts characters outside the Basic Multilingual Plane (emoji): none may be used
+    assert.ok([...text].every((ch) => ch.codePointAt(0) <= 0xffff && ch !== "\ufffd"), v.id + " has an emoji or a broken character");
+    const query = purchaseUrl(v).split("?text=")[1];
+    assert.ok(/^[A-Za-z0-9%\-_.!~*'()]+$/.test(query), v.id + " is not fully percent-encoded");
+    assert.ok(!/%F[0-4]%|%EF%BF%BD/.test(query), v.id + " contains 4-byte or replacement characters");
+    assert.equal(decodeURIComponent(query), text, v.id);
+  }
 });
 
 test("availability: sold out, available and unknown", () => {
