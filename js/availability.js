@@ -13,3 +13,11 @@ export function isSoldOut(voucher) {
 export function canBuy(voucher) {
   return availableCount(voucher) > 0;
 }
+
+// The stock line shown on the card and in the details; null when the count is unknown.
+export function stockLabel(voucher) {
+  const n = availableCount(voucher);
+  if (n === null) return null;
+  if (n === 0) return "המלאי אזל";
+  return n === 1 ? "נותר שובר אחד" : `נותרו ${n} שוברים`;
+}

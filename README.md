@@ -30,7 +30,7 @@ Alternative, if Node.js is installed: `npx serve .` (this one may cache files; p
 ```
 index.html          page
 css/                base, header, layout, counters, search, filter, voucher, modal and banner styles
-js/                 main.js, data.js, availability.js, purchase.js, filter.js, search.js, shuffle.js, stats.js, render.js, modal.js, reveal.js, share.js, offer.js, dom.js, format.js
+js/                 main.js, data.js, availability.js, purchase.js, filter.js, search.js, shuffle.js, stats.js, render.js, modal.js, reveal.js, offer.js, dom.js, format.js
 assets/             garland and ribbon SVGs, images/ (optimized web images)
 tools/              dev_server.py (local no-cache development server), update_inventory.py (one-time inventory update)
 tests/              Node tests (purchase links, availability) and Python tests (inventory tool)
@@ -39,12 +39,12 @@ data/vouchers.json  voucher data (see below)
 
 ## Voucher data
 
-All vouchers live in `data/vouchers.json`; nothing is hard-coded in HTML or JavaScript. See `SPEC.md` (section 8) for every field. A voucher is shown only when `published` is `true`, all required fields are present, and its `expirationDate` has not passed (valid through the end of that day, Israel time). Expired records stay in the file. **Note:** an expired offer leaves the page, and the two totals count only the offers shown (the earliest expiry is 27.12.2026). `quantity` is the number of vouchers the business donated; `available` is the number left (see below). Fictional vouchers must set `"isDemo": true` and are labeled "דוגמה" on the site.
+All vouchers live in `data/vouchers.json`; nothing is hard-coded in HTML or JavaScript. See `SPEC.md` (section 8) for every field. A voucher is shown only when `published` is `true`, all required fields are present, and its `expirationDate` has not passed (valid through the end of that day, Israel time). Expired records stay in the file. An expired offer leaves the page (the earliest expiry is 27.12.2026); the donation totals stay as they were. `quantity` is the number of vouchers the business donated; `available` is the number left (see below). Fictional vouchers must set `"isDemo": true` and are labeled "דוגמה" on the site.
 
 ## Availability and purchasing (after the fair)
 
-- `available` (whole number, 0 to `quantity`) is shown as "כמות שוברים: N", or as "המלאי אזל" when 0. A sold-out card is softly greyed, keeps its place in the shuffled order and opens as usual. An offer without a valid `available` shows no stock label and **no purchase button**.
-- Every voucher's details show Mor's contact. Available vouchers also have "לרכישה בוואטסאפ" at the bottom: a `wa.me` link with a prefilled message built from that offer's data (`js/purchase.js`; Mor's number is set there and in `index.html`).
+- `available` (whole number, 0 to `quantity`) is shown as "נותרו N שוברים", as "נותר שובר אחד" when 1, or as "המלאי אזל" when 0. A sold-out card is softly greyed, keeps its place in the shuffled order and opens as usual. An offer without a valid `available` shows no stock label and **no purchase button**.
+- The details of a voucher that is not sold out show Mor's contact; available ones also have "לרכישה בוואטסאפ" at the bottom: a `wa.me` link with a prefilled message built from that offer's data (`js/purchase.js`; Mor's number is set there and in `index.html`). **Sold-out vouchers show neither.**
 - **It is a snapshot, not live synchronization.** Later sales do not change the site by themselves. Automatic synchronization is planned for next year (an issue in the private sales repository).
 
 ### Updating the inventory
@@ -56,11 +56,11 @@ It matches offers by ID and checks that both sides have the same offers, names, 
 
 ## Donation totals
 
-The two totals above the filter (`js/stats.js`) are calculated from the shown vouchers: unique `businessId` values, and the sum of `quantity` (donated vouchers, not what is left). They ignore the category filter, count up once when first visible, and show final values immediately with reduced motion.
+The two totals above the filter (`js/stats.js`) are the **original donation totals** (29 businesses, 102 vouchers): unique `businessId` values and the sum of `quantity` over every published, non-demo record (`getDonatedVouchers` in `js/data.js`), **including expired ones** and whatever is left. They stay fixed as long as the records stay in `data/vouchers.json` (a test checks 29 and 102). They ignore search and the category filter, count up once when first visible, and show final values immediately with reduced motion.
 
 ## Tests
 
-`node --test tests/` (Node 20.11 or newer, no dependencies): contact details, the purchase message and links for every offer, availability rules, totals, and valid stock data. `python -m unittest discover -s tests` : the inventory tool.
+`node --test tests/` (Node 20.11 or newer, no dependencies): contact details, the purchase message and links for every offer, availability rules and stock wording, fixed donation totals, hiding of expired offers, and valid stock data. `python -m unittest discover -s tests` : the inventory tool.
 
 ## Voucher order
 
@@ -80,4 +80,4 @@ Original business images (Hebrew filenames) are kept locally and ignored by Git.
 
 ## Social sharing
 
-`index.html` carries Open Graph and Twitter Card metadata that points to `https://good-deeds-salit.github.io/vouchers/` and to the 1200×630 preview image `assets/images/og-preview-2.jpg` (the fair version without its date line; a new file name so that messaging apps fetch it again). If the site moves to another URL, update `og:url`, `og:image`, `twitter:image` and the canonical link. The share button's message is in `js/share.js`.
+`index.html` carries Open Graph and Twitter Card metadata that points to `https://good-deeds-salit.github.io/vouchers/` and to the 1200×630 preview image `assets/images/og-preview-2.jpg` (the fair version without its date line; a new file name so that messaging apps fetch it again). If the site moves to another URL, update `og:url`, `og:image`, `twitter:image` and the canonical link. The page has no share button of its own (removed after the fair).

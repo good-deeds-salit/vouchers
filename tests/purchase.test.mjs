@@ -2,7 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { availableCount, isSoldOut, canBuy } from "../js/availability.js";
+import { availableCount, isSoldOut, canBuy, stockLabel } from "../js/availability.js";
+import { getDonatedVouchers, getVisibleVouchers } from "../js/data.js";
 import { SELLER, contactUrl, purchaseMessage, purchaseUrl } from "../js/purchase.js";
 import { calculateTotals } from "../js/stats.js";
 
@@ -54,9 +55,30 @@ test("availability: sold out, available and unknown", () => {
   }
 });
 
-test("donation totals still count the donated vouchers, whatever is left", () => {
+test("stock wording: many, exactly one, none, unknown", () => {
+  assert.equal(stockLabel({ available: 2 }), "נותרו 2 שוברים");
+  assert.equal(stockLabel({ available: 20 }), "נותרו 20 שוברים");
+  assert.equal(stockLabel({ available: 1 }), "נותר שובר אחד");
+  assert.equal(stockLabel({ available: 0 }), "המלאי אזל");
+  assert.equal(stockLabel({}), null);
+});
+
+test("donation totals stay 29 businesses and 102 vouchers whatever is left or expired", () => {
   const soldEverything = vouchers.map((v) => ({ ...v, available: 0 }));
-  assert.deepEqual(calculateTotals(soldEverything), { businesses: 29, vouchers: 102 });
+  const allExpired = vouchers.map((v) => ({ ...v, expirationDate: "2000-01-01" }));
+  for (const list of [vouchers, soldEverything, allExpired]) {
+    assert.deepEqual(calculateTotals(getDonatedVouchers(list)), { businesses: 29, vouchers: 102 });
+  }
+});
+
+test("expired offers are still hidden from the cards", () => {
+  assert.equal(getVisibleVouchers(vouchers.map((v) => ({ ...v, expirationDate: "2000-01-01" }))).length, 0);
+  assert.equal(getVisibleVouchers(vouchers.map((v) => ({ ...v, expirationDate: "2999-01-01" }))).length, 31);
+});
+
+test("unpublished and demo records are not counted as donations", () => {
+  const extra = [{ ...vouchers[0], id: "x-1", businessId: "x", published: false }, { ...vouchers[0], id: "x-2", businessId: "y", isDemo: true }];
+  assert.deepEqual(calculateTotals(getDonatedVouchers([...vouchers, ...extra])), { businesses: 29, vouchers: 102 });
 });
 
 test("data: once the inventory is applied, every offer has a valid available count within the donated quantity", (t) => {

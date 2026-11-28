@@ -2,7 +2,7 @@
 // Everything comes from the voucher data: the offer text, voucherValue and discountedPrice.
 import { el } from "./dom.js";
 import { formatShekel } from "./format.js";
-import { availableCount } from "./availability.js";
+import { isSoldOut, stockLabel } from "./availability.js";
 
 const AMOUNT = /\d[\d,.]*\s?(?:₪|ש["״]ח)/; // the shekel amount written inside the offer text, e.g. "100 ₪" or "100 ש״ח"
 
@@ -71,14 +71,10 @@ export function createOfferBlock(voucher, prefix) {
   price.append(el("span", `${prefix}__price-label`, "מחיר השובר:"), line);
   group.push(price);
 
-  // Stock after the fair (a one-time update, not live): the number left, or a sold-out label. Unknown: no label.
-  const available = availableCount(voucher);
-  if (available === 0) {
-    group.push(el("span", `${prefix}__quantity ${prefix}__quantity--sold-out`, "המלאי אזל"));
-  } else if (available !== null) {
-    const quantity = el("span", `${prefix}__quantity`, "כמות שוברים: ");
-    quantity.append(el("bdi", "", String(available)));
-    group.push(quantity);
+  // Stock after the fair (a one-time update, not live): how many are left, or a sold-out label. Unknown: no label.
+  const label = stockLabel(voucher);
+  if (label !== null) {
+    group.push(el("span", isSoldOut(voucher) ? `${prefix}__quantity ${prefix}__quantity--sold-out` : `${prefix}__quantity`, label));
   }
 
   if (typeof voucher.originalValue === "number") {

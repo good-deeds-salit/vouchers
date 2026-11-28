@@ -4,7 +4,7 @@ import { el, icon, nameElement, plainName } from "./dom.js";
 import { formatDate, phoneHref } from "./format.js";
 import { createOfferBlock } from "./offer.js";
 import { isValidWhatsAppUrl, isValidWebsiteUrl } from "./data.js";
-import { canBuy } from "./availability.js";
+import { canBuy, isSoldOut } from "./availability.js";
 import { SELLER, contactUrl, purchaseUrl } from "./purchase.js";
 
 const ICONS = {
@@ -132,8 +132,9 @@ function buildLocation(voucher) {
   return section;
 }
 
-// How to buy after the fair: Mor's contact details, shown with every voucher.
-function buildContact() {
+// How to buy after the fair: Mor's contact details. Not shown for a sold-out voucher.
+function buildContact(voucher) {
+  if (isSoldOut(voucher)) return null;
   const section = el("section", "voucher-dialog__contact");
   const link = el("a", "voucher-dialog__contact-phone");
   link.href = contactUrl();
@@ -179,7 +180,7 @@ export function openVoucher(voucher, trigger) {
   const parts = [
     buildHeader(voucher),
     buildOffer(voucher),
-    buildContact(),
+    buildContact(voucher),
     buildOfferDetails(voucher),
     buildAbout(voucher),
     buildTerms(voucher),

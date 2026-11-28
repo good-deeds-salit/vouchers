@@ -1,4 +1,4 @@
-/* Compact festive header: two garlands, title block, purchase contact, thanks, share button. */
+/* Compact festive header: two garlands, title block, purchase contact, thanks. */
 .site-header {
   background: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
   border-bottom: 2px solid var(--gold);
@@ -139,36 +139,29 @@
   fill: currentColor;
 }
 
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2) var(--space-4);
-  margin-top: 0.9rem;
-}
-
-/* WhatsApp green pill, white icon and text. The green is darkened slightly so white text
-   keeps AA contrast (4.5:1). */
-.share-button {
+/* Mor's WhatsApp button: a green pill with white icon and text. The green is darkened slightly so white text keeps AA
+   contrast (4.5:1). */
+.contact-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 2.6rem;
+  min-height: 2.75rem;
+  margin-top: 0.45rem;
   padding: var(--space-1) 1.1rem;
   border-radius: 999px;
   background: linear-gradient(180deg, #1d9549 0%, #178640 100%);
   color: #fff;
+  font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 2px 6px rgba(23, 134, 64, 0.35), 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
-.share-button:hover {
+.contact-button:hover {
   background: #12733a;
 }
 
-.share-button .icon {
+.contact-button .icon {
   color: #fff;
 }
 
@@ -177,11 +170,6 @@
   margin-top: 0.6rem;
   font-weight: 700;
   color: var(--charcoal);
-}
-
-.contact-button {
-  margin-top: 0.45rem;
-  font-size: 1.05rem;
 }
 
 /* The thank-you to the businesses, below the gold divider. */
