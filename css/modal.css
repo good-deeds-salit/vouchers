@@ -212,6 +212,37 @@ body.modal-open {
   opacity: 0.85;
 }
 
+.voucher-dialog__quantity--sold-out {
+  margin-top: var(--space-2);
+  padding: 0.1rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 1;
+}
+
+/* How to buy: Mor's contact details, directly under the offer. */
+.voucher-dialog__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--space-3);
+  text-align: center;
+  font-weight: 700;
+}
+
+.voucher-dialog__contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  color: #12733a;
+  unicode-bidi: isolate;
+}
+
 .voucher-dialog__original {
   margin-top: var(--space-1);
   font-size: 0.85rem;
@@ -349,6 +380,12 @@ body.modal-open {
 
 .voucher-dialog__actions .action-button--whatsapp {
   flex: 2 1 10rem;
+}
+
+/* The purchase button takes the whole last row of the footer. */
+.voucher-dialog__footer .action-button--buy {
+  flex: none;
+  width: 100%;
 }
 
 .action-button {

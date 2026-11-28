@@ -5,12 +5,10 @@ import { initModal, openVoucher } from "./modal.js";
 import { initScrollReveal } from "./reveal.js";
 import { initCategoryFilter, matchesCategory } from "./filter.js";
 import { initSearch, matchesSearch, normalizeText } from "./search.js";
-import { initCountdown } from "./countdown.js";
 import { initStats } from "./stats.js";
 import { shuffleVouchers } from "./shuffle.js";
 
 initShareButton(document.getElementById("share-button"));
-initCountdown(document.getElementById("countdown"));
 
 const grid = document.getElementById("voucher-grid");
 const filterNav = document.getElementById("category-filter");

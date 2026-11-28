@@ -17,3 +17,6 @@
 Thumbs.db
 .vscode/
 .claude/
+
+# Exports of the sales spreadsheet: never committed (public repository)
+*.csv

@@ -2,6 +2,7 @@
 // Everything comes from the voucher data: the offer text, voucherValue and discountedPrice.
 import { el } from "./dom.js";
 import { formatShekel } from "./format.js";
+import { availableCount } from "./availability.js";
 
 const AMOUNT = /\d[\d,.]*\s?(?:₪|ש["״]ח)/; // the shekel amount written inside the offer text, e.g. "100 ₪" or "100 ש״ח"
 
@@ -46,7 +47,7 @@ export function splitOffer(offerText) {
   };
 }
 
-// Returns the nodes: description line(s), the large value received, the price paid and the optional quantity.
+// Returns the nodes: description line(s), the large value received, the price paid and the stock label.
 // `prefix` is the BEM block name of the caller (e.g. "voucher-card").
 export function createOfferBlock(voucher, prefix) {
   const { lead, tail } = splitOffer(voucher.offer);
@@ -70,10 +71,13 @@ export function createOfferBlock(voucher, prefix) {
   price.append(el("span", `${prefix}__price-label`, "מחיר השובר:"), line);
   group.push(price);
 
-  // Informational only (not live stock): shown when quantity is a positive whole number.
-  if (Number.isInteger(voucher.quantity) && voucher.quantity > 0) {
+  // Stock after the fair (a one-time update, not live): the number left, or a sold-out label. Unknown: no label.
+  const available = availableCount(voucher);
+  if (available === 0) {
+    group.push(el("span", `${prefix}__quantity ${prefix}__quantity--sold-out`, "המלאי אזל"));
+  } else if (available !== null) {
     const quantity = el("span", `${prefix}__quantity`, "כמות שוברים: ");
-    quantity.append(el("bdi", "", String(voucher.quantity)));
+    quantity.append(el("bdi", "", String(available)));
     group.push(quantity);
   }
 

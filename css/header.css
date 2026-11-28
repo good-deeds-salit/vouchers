@@ -1,4 +1,4 @@
-/* Compact festive header: two garlands, title block, fair details, booth notice, share button. */
+/* Compact festive header: two garlands, title block, purchase contact, thanks, share button. */
 .site-header {
   background: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
   border-bottom: 2px solid var(--gold);
@@ -132,30 +132,11 @@
   vector-effect: non-scaling-stroke;
 }
 
-.fair-details {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-4);
-  margin-top: 0.5rem;
-  font-weight: 600;
-}
-
-.fair-details li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
 .icon {
   flex: none;
   width: 1.1em;
   height: 1.1em;
   fill: currentColor;
-}
-
-.fair-details .icon {
-  color: var(--gold-dark);
 }
 
 .header-actions {
@@ -165,13 +146,6 @@
   justify-content: center;
   gap: var(--space-2) var(--space-4);
   margin-top: 0.9rem;
-}
-
-/* Plain supporting text: no border, background or button styling. */
-.booth-notice {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--charcoal);
 }
 
 /* WhatsApp green pill, white icon and text. The green is darkened slightly so white text
@@ -196,6 +170,23 @@
 
 .share-button .icon {
   color: #fff;
+}
+
+/* Post-fair purchase contact: the line before the button, and Mor's WhatsApp button (same pill as the share button). */
+.site-contact {
+  margin-top: 0.6rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.contact-button {
+  margin-top: 0.45rem;
+  font-size: 1.05rem;
+}
+
+/* The thank-you to the businesses, below the gold divider. */
+.site-thanks {
+  margin-top: 0.4rem;
 }
 
 @media (min-width: 40rem) {

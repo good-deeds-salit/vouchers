@@ -1,6 +1,6 @@
 // Site-level "שתפו בוואטסאפ" button: shares the website URL. Unrelated to business WhatsApp group links.
 const SHARE_MESSAGE =
-  "השוברים השווים של דוכן המעשים הטובים – כל ההכנסות לתרומה! 27.11.26 בשעה 15:00, ברחבת המועדון.";
+  "היריד הסתיים, אבל המעשים הטובים ממשיכים! 💛 עדיין אפשר ליהנות מהשוברים השווים שנותרו ולתרום למטרה טובה:";
 
 export function initShareButton(button) {
   if (!button) return;

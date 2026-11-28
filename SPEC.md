@@ -7,6 +7,17 @@ All documentation is written in English. **All user-facing website content is in
 
 ---
 
+## 0. Revision 5: after the fair (28.11.2026, owner request)
+
+This revision **replaces** the fair-time content of sections 1, 4, 4.1 and 9.1, and parts of 8.2, 10 and 14 (kept below as history; the fair-time site is tagged `portfolio/fair-2026-original-site`).
+
+- **Purpose:** sales of the remaining vouchers continue through Mor Panfil on WhatsApp (052-405-8883). Still no online checkout.
+- **Header:** the flags, title (two lines) and subtitle "כל ההכנסות לתרומה ❤️" are unchanged. Then, exactly: "היריד הסתיים, אבל המעשים הטובים ממשיכים!" / "פספסתם את היריד? עדיין תוכלו ליהנות מהשוברים השווים שנותרו ולתרום למטרה טובה." / "לרכישת שוברים פנו למור פנפיל", followed by a green WhatsApp button showing 052-405-8883; then the gold divider, the unchanged thanks to the businesses, and the share button. No countdown, date, time, location or booth notice.
+- **Inventory:** field `available` (0 to `quantity`), a one-time update from the sales system (`tools/update_inventory.py`). All offers stay visible. Sold out: softly greyed, readable card, label "המלאי אזל", openable; shuffle order unaffected. No availability filter and no update-date notice. `quantity` remains the donated number, used by the totals.
+- **Details view ("back"):** "לרכישת שוברים פנו למור פנפיל" with the number on every voucher; "לרכישה בוואטסאפ" at the bottom of available vouchers only. No purchase button on the card front. Message (a line with missing data is left out): "היי מור 😊" / "אשמח לרכוש שובר מדוכן המעשים הטובים." / "בית העסק: …" / the offer / "שווי השובר: …" / "מחיר לרכישה: …" / "האם השובר עדיין זמין?", sent to 972524058883.
+- **Closing banner:** "בזכותכם עושים טוב ❤️" / "כל ההכנסות יועברו לעמותה שנבחרה על ידי רוכשי השוברים ביריד:" / "שומר אחי - לחיילים עם פוסט טראומה".
+- **Share message:** "היריד הסתיים, אבל המעשים הטובים ממשיכים! 💛 עדיין אפשר ליהנות מהשוברים השווים שנותרו ולתרום למטרה טובה:" followed by the page URL. Page descriptions and the link preview image no longer mention the fair's date or place.
+
 ## 1. Overview
 
 A mobile-first, RTL Hebrew website for a community charity fair booth called **"דוכן המעשים הטובים"**, at the village fair (היריד המושבי).

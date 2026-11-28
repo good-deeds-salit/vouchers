@@ -127,7 +127,7 @@
   white-space: nowrap;
 }
 
-/* The pricing group: value, price and quantity, kept together at the bottom of the card. */
+/* The pricing group: value, price and stock label, kept together at the bottom of the card. */
 .voucher-card__pricing {
   display: flex;
   flex-direction: column;
@@ -187,7 +187,7 @@
   color: #d8cfb6;
 }
 
-/* Informational quantity line: small and subtle, directly below the price */
+/* Stock line: small and subtle, directly below the price */
 .voucher-card__quantity {
   margin-top: 0.2rem;
   font-size: 0.7rem;
@@ -195,6 +195,45 @@
   line-height: 1.2;
   color: #cfc4a8;
   opacity: 0.85;
+}
+
+/* Sold out: the card turns a soft grey with muted ribbons. Text stays light on a darker grey (readable), the card keeps
+   its size and stays openable, and the label is the clearest line. */
+.voucher-card--sold-out {
+  background: #66686d;
+  box-shadow: 0 1px 4px rgba(43, 45, 50, 0.16);
+}
+
+.voucher-card--sold-out .voucher-card__ribbon,
+.voucher-card--sold-out .voucher-card__bow {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.voucher-card--sold-out .voucher-card__name {
+  color: #f3f2ef;
+}
+
+.voucher-card--sold-out .voucher-card__lead,
+.voucher-card--sold-out .voucher-card__price-label,
+.voucher-card--sold-out .voucher-card__price-suffix {
+  color: #e4e3df;
+}
+
+.voucher-card--sold-out .voucher-card__value,
+.voucher-card--sold-out .voucher-card__price-amount {
+  color: #e9e7e0;
+}
+
+.voucher-card__quantity--sold-out {
+  margin-top: 0.35rem;
+  padding: 0.05rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 1;
 }
 
 .voucher-card__original {
