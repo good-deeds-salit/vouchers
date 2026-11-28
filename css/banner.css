@@ -1,4 +1,4 @@
-/* Closing donation and voting banner: warm cream/gold, thin rounded gold border. */
+/* Closing thank-you and donation banner: warm cream/gold, thin rounded gold border. */
 .donation-banner {
   display: flex;
   flex-direction: column;
@@ -35,17 +35,17 @@
   color: var(--charcoal);
 }
 
-.donation-banner__vote {
-  margin-top: 0.1rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--gold-dark);
-}
-
 .donation-banner__note {
   margin-top: 0.25rem;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
+}
+
+.donation-banner__charity {
+  margin-top: 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-dark);
 }
 
 @media (min-width: 40rem) {
@@ -56,7 +56,7 @@
   }
 
   .donation-banner__lead,
-  .donation-banner__vote {
+  .donation-banner__charity {
     font-size: 1.2rem;
   }
 }

@@ -7,6 +7,18 @@ All documentation is written in English. **All user-facing website content is in
 
 ---
 
+## 0. Revision 5: after the fair (28.11.2026, owner request)
+
+This revision **replaces** the fair-time content of sections 1, 4, 4.1 and 9.1, and parts of 8.2, 10 and 14 (kept below as history; the fair-time site is tagged `portfolio/fair-2026-original-site`).
+
+- **Purpose:** sales of the remaining vouchers continue through Mor Panfil on WhatsApp (052-405-8883). Still no online checkout.
+- **Header:** the flags, title (two lines) and subtitle "כל ההכנסות לתרומה ❤️" are unchanged. Then, exactly: "היריד הסתיים, אבל המעשים הטובים ממשיכים!" / "פספסתם את היריד? עדיין תוכלו ליהנות מהשוברים השווים שנותרו ולתרום למטרה טובה." / "לרכישת שוברים פנו למור פנפיל", followed by a green WhatsApp button showing 052-405-8883; then the gold divider and the unchanged thanks to the businesses. No share button, countdown, date, time, location or booth notice.
+- **Inventory:** field `available` (0 to `quantity`), a one-time update from the sales system (`tools/update_inventory.py`). Stock line: "נותרו N שוברים"; "נותר שובר אחד" for one; "המלאי אזל" for none. Sold-out offers stay visible: the card looks inactive and faded: light grey (#D5D5D5), no shadow, muted grey text and prices with no gold, a pale grey ribbon, and a readable medium-grey "המלאי אזל" label with white text; openable; shuffle order unaffected. In their details the footer also shows "המלאי אזל" between the expiration date and the business phone. No availability filter and no update-date notice. Expired offers are still hidden, as before. `quantity` remains the donated number.
+- **Donation totals:** fixed at the original **29 businesses and 102 vouchers**, counted over all published, non-demo records, whatever is left or expired (this replaces the "eligible vouchers" rule of 9.1).
+- **Details view ("back"):** for vouchers that are not sold out: "לרכישת שוברים פנו למור פנפיל" with the number; "לרכישה בוואטסאפ" at the bottom of available ones. **A sold-out voucher shows neither.** No purchase button on the card front. Message (a line with missing data is left out): "היי מור," (no emoji: the wa.me redirect corrupts it) / "אשמח לרכוש שובר מדוכן המעשים הטובים." / "בית העסק: …" / the offer / "שווי השובר: …" / "מחיר לרכישה: …" / "האם השובר עדיין זמין?", sent to 972524058883.
+- **Closing banner:** "בזכותכם עושים טוב ❤️" / "כל ההכנסות יועברו לעמותה שנבחרה על ידי רוכשי הדוכן ביריד:" / "שומר אחי - לחיילים עם פוסט טראומה".
+- **Sharing:** the page's share button is removed (this replaces the button of section 10); the Open Graph and Twitter link-preview metadata stay. Page descriptions and the link preview image no longer mention the fair's date or place.
+
 ## 1. Overview
 
 A mobile-first, RTL Hebrew website for a community charity fair booth called **"דוכן המעשים הטובים"**, at the village fair (היריד המושבי).

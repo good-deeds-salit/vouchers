@@ -1,16 +1,12 @@
-import { initShareButton } from "./share.js";
-import { loadVouchers, getVisibleVouchers } from "./data.js";
+import { loadVouchers, getVisibleVouchers, getDonatedVouchers } from "./data.js";
 import { renderVouchers, renderLoadError } from "./render.js";
 import { initModal, openVoucher } from "./modal.js";
 import { initScrollReveal } from "./reveal.js";
 import { initCategoryFilter, matchesCategory } from "./filter.js";
 import { initSearch, matchesSearch, normalizeText } from "./search.js";
-import { initCountdown } from "./countdown.js";
 import { initStats } from "./stats.js";
 import { shuffleVouchers } from "./shuffle.js";
 
-initShareButton(document.getElementById("share-button"));
-initCountdown(document.getElementById("countdown"));
 
 const grid = document.getElementById("voucher-grid");
 const filterNav = document.getElementById("category-filter");
@@ -26,7 +22,8 @@ initModal();
 async function init() {
   try {
     // Random order, fixed for this page load: filtering and search only take subsets of this same array.
-    const vouchers = shuffleVouchers(getVisibleVouchers(await loadVouchers()));
+    const records = await loadVouchers();
+    const vouchers = shuffleVouchers(getVisibleVouchers(records));
     // The category and the search query are kept together, so each one survives a change of the other.
     const state = { category: null, query: "" };
     let stopReveal = () => {};
@@ -49,7 +46,7 @@ async function init() {
       if (!quiet) searchStatus.textContent = matching.length === 0 ? (emptyMessage ?? "") : `נמצאו ${matching.length} שוברים`;
     };
 
-    initStats(statsSection, vouchers); // totals use all eligible vouchers, independent of search and filter
+    initStats(statsSection, getDonatedVouchers(records)); // the original donation totals: unaffected by expiry, stock, search or filter
     show({ animate: true, quiet: true }); // first render: nothing to announce
     if (vouchers.length > 0) {
       initSearch(searchForm, (query) => {

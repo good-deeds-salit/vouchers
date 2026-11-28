@@ -46,6 +46,12 @@ export function getVisibleVouchers(vouchers) {
   return vouchers.filter((voucher) => voucher.published === true && isValid(voucher) && !isExpired(voucher, today));
 }
 
+// Every voucher that was donated and published, expired or not and whatever is left: the basis of the donation totals.
+// Expired records stay in the data file, so the totals stay as they were at the fair.
+export function getDonatedVouchers(vouchers) {
+  return vouchers.filter((voucher) => voucher.published === true && voucher.isDemo !== true);
+}
+
 export function isValidWhatsAppUrl(url) {
   return typeof url === "string" && WHATSAPP_URL.test(url);
 }

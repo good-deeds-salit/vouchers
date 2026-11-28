@@ -14,7 +14,7 @@ These rules apply to every task in this project. Documentation is in English; th
 
 ## Content and language
 - All user-facing text is Hebrew. Code, comments, commit messages and docs are English.
-- Use the exact Hebrew header texts from SPEC section 4 (title, subtitle, intro, date, time, location, booth notice), in the specified order. Do not rephrase them.
+- Use the exact Hebrew texts from SPEC section 0 (post-fair header, contact, purchase message and closing banner). Do not rephrase them.
 - Use the exact Avi voucher wording from SPEC 8.6.
 - Pages use `lang="he"` and `dir="rtl"`. Prefer CSS logical properties over left/right.
 - Isolate phone numbers, prices and URLs so they display correctly in RTL.
@@ -26,7 +26,7 @@ These rules apply to every task in this project. Documentation is in English; th
 - Fictional vouchers are marked `isDemo: true` and visibly labeled "דוגמה". Real vouchers (such as אבי שף הבית) are never labeled as demo.
 - Keep voucher data in `data/vouchers.json`, never hard-coded in HTML or JS.
 - IDs (`id`, `businessId`) are unique and never reused.
-- No `soldOut` field and no inventory logic.
+- Stock is the single field `available`, written only by `tools/update_inventory.py` from the sales system (SPEC section 0). No separate `soldOut` field, no live synchronization, and never commit exports of the sales spreadsheet: this repository is public.
 - Expired vouchers are filtered out at runtime but their records stay in the data file.
 - Only approved, published vouchers appear as real offers.
 - Categories come from the data; never hard-code a list. Infer categories from business name, description and offer, reuse existing ones, prefer broad intuitive categories, and flag ambiguity with `categoryReview` and report it.

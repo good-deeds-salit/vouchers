@@ -1,5 +1,5 @@
-// Donation totals shown above the category filter: unique businesses and the total number of vouchers.
-// Totals are computed from the eligible vouchers (the same list the site shows), so they never depend on the filter.
+// Donation totals shown above the category filter: unique businesses and the total number of donated vouchers.
+// The page passes every donated voucher (see getDonatedVouchers), so the totals never depend on expiry, stock or the filter.
 const COUNT_UP_MS = 1000; // fixed duration: never grows with the totals
 
 export function calculateTotals(vouchers) {

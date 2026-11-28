@@ -1,6 +1,6 @@
 # דוכן המעשים הטובים — Good Deeds Booth Vouchers
 
-A static, mobile-first, RTL Hebrew website listing vouchers donated by local businesses for a community charity fair booth. All purchases and payments happen physically at the booth; there is no online checkout.
+A static, mobile-first, RTL Hebrew website listing vouchers donated by local businesses for the community charity booth. The fair took place on 27.11.2026; the site now shows what is left, and buyers purchase the remaining vouchers by contacting Mor on WhatsApp. There is no online checkout. The website as it was for the fair is preserved under the Git tag `portfolio/fair-2026-original-site`.
 
 Plain HTML, CSS and JavaScript. No frameworks, no build step, no backend, no cost.
 
@@ -30,24 +30,37 @@ Alternative, if Node.js is installed: `npx serve .` (this one may cache files; p
 ```
 index.html          page
 css/                base, header, layout, counters, search, filter, voucher, modal and banner styles
-js/                 main.js, data.js, filter.js, search.js, shuffle.js, countdown.js, stats.js, render.js, modal.js, reveal.js, share.js, dom.js, format.js
+js/                 main.js, data.js, availability.js, purchase.js, filter.js, search.js, shuffle.js, stats.js, render.js, modal.js, reveal.js, offer.js, dom.js, format.js
 assets/             garland and ribbon SVGs, images/ (optimized web images)
-tools/              dev_server.py (local no-cache development server)
+tools/              dev_server.py (local no-cache development server), update_inventory.py (one-time inventory update)
+tests/              Node tests (purchase links, availability) and Python tests (inventory tool)
 data/vouchers.json  voucher data (see below)
 ```
 
 ## Voucher data
 
-All vouchers live in `data/vouchers.json`; nothing is hard-coded in HTML or JavaScript. See `SPEC.md` (section 8) for every field. A voucher is shown only when `published` is `true`, all required fields are present, and its `expirationDate` has not passed (valid through the end of that day, Israel time). Expired records stay in the file. Optional `quantity` (a positive whole number) is shown as "כמות שוברים: N" below the price; it is informational only, not live stock. In a future Google Sheets import, the column "כמות שוברים" maps to `quantity`. Fictional vouchers must set `"isDemo": true` and are labeled "דוגמה" on the site.
+All vouchers live in `data/vouchers.json`; nothing is hard-coded in HTML or JavaScript. See `SPEC.md` (section 8) for every field. A voucher is shown only when `published` is `true`, all required fields are present, and its `expirationDate` has not passed (valid through the end of that day, Israel time). Expired records stay in the file. An expired offer leaves the page (the earliest expiry is 27.12.2026); the donation totals stay as they were. `quantity` is the number of vouchers the business donated; `available` is the number left (see below). Fictional vouchers must set `"isDemo": true` and are labeled "דוגמה" on the site.
 
-## Countdown and donation totals
+## Availability and purchasing (after the fair)
 
-- The countdown in the header (`js/countdown.js`) counts days, hours, minutes and seconds to the fair start, 27.11.2026 at 15:00 Israel time. To change the date or time, edit `FAIR_START` at the top of that file (use Israel wall-clock time; daylight saving is handled automatically). At the start time the whole countdown element is removed from the page automatically, also on a page that is already open: no message and no empty space are left. It stays hidden on every later visit (the clock decides, and the browser also remembers it in `localStorage` under `gdv-countdown-over`, so a wrong device clock cannot bring it back).
-- The two totals above the filter (`js/stats.js`) are calculated from the eligible vouchers: unique `businessId` values, and the sum of `quantity` (a voucher without `quantity` adds 0). They ignore the category filter, count up once when first visible, and show final values immediately with reduced motion.
+- `available` (whole number, 0 to `quantity`) is shown as "נותרו N שוברים", as "נותר שובר אחד" when 1, or as "המלאי אזל" when 0. A sold-out card looks inactive: light grey with no shadow, grey text and prices, a faded ribbon and a medium-grey label; it keeps its place in the shuffled order and opens as usual. Its details also show "המלאי אזל" in the bottom footer, between the expiration date and the business phone. An offer without a valid `available` shows no stock label and **no purchase button**.
+- The details of a voucher that is not sold out show Mor's contact; available ones also have "לרכישה בוואטסאפ" at the bottom: a `wa.me` link with a prefilled message built from that offer's data (`js/purchase.js`; Mor's number is set there and in `index.html`). **Do not add emoji to the message:** WhatsApp's `wa.me` redirect turns them into a broken character (checked 28.11.2026). **Sold-out vouchers show neither.**
+- **It is a snapshot, not live synchronization.** Later sales do not change the site by themselves. Automatic synchronization is planned for next year (an issue in the private sales repository).
+
+### Updating the inventory
+In the sales system's spreadsheet download only the `Catalog` tab as CSV, and note the totals of the app's sales report. Then:
+```bash
+python tools/update_inventory.py --catalog <Catalog.csv> --expect-sold <vouchers> --expect-amount <ILS>
+```
+It matches offers by ID and checks that both sides have the same offers, names, donated totals, values and prices, that every count is valid, and that sold vouchers and amount equal the sales report. It reports without changing anything; add `--write` to update only the `available` lines. **This repository is public: never commit the CSV** (it also holds business owners' numbers from the sales sheet; `*.csv` is ignored by Git).
+
+## Donation totals
+
+The two totals above the filter (`js/stats.js`) are the **original donation totals** (29 businesses, 102 vouchers): unique `businessId` values and the sum of `quantity` over every published, non-demo record (`getDonatedVouchers` in `js/data.js`), **including expired ones** and whatever is left. They stay fixed as long as the records stay in `data/vouchers.json` (a test checks 29 and 102). They ignore search and the category filter, count up once when first visible, and show final values immediately with reduced motion.
 
 ## Tests
 
-`node --test tests/` (Node 20.11 or newer, no dependencies) runs the countdown regression tests: the target is 27.11.2026 15:00 Israel time (13:00 UTC) on any machine time zone, the countdown ticks, it is removed at the exact start instant (also in a page that is already open or a background tab), it never shows on later visits, and nothing is left behind.
+`node --test tests/` (Node 20.11 or newer, no dependencies): contact details, the purchase message and links for every offer, availability rules and stock wording, fixed donation totals, hiding of expired offers, and valid stock data. `python -m unittest discover -s tests` : the inventory tool.
 
 ## Voucher order
 
@@ -55,7 +68,7 @@ The cards are shown in a random order that is chosen once per page load (`js/shu
 
 ## Voucher search
 
-The search field above the category filter (`js/search.js`) filters the vouchers as you type. It combines with the category filter (both must match), ignores case and extra spaces, and shows "לא נמצאו שוברים התואמים לחיפוש" when nothing matches. It searches `businessName`, `offer`, `offerDetails` and `description`, and it never affects the countdown or the totals.
+The search field above the category filter (`js/search.js`) filters the vouchers as you type. It combines with the category filter (both must match), ignores case and extra spaces, and shows "לא נמצאו שוברים התואמים לחיפוש" when nothing matches. It searches `businessName`, `offer`, `offerDetails` and `description`, and it never affects the totals.
 
 ## Category filter
 
@@ -67,4 +80,4 @@ Original business images (Hebrew filenames) are kept locally and ignored by Git.
 
 ## Social sharing
 
-`index.html` carries Open Graph and Twitter Card metadata that points to `https://good-deeds-salit.github.io/vouchers/` and to the 1200×630 preview image `assets/images/og-preview.jpg`. If the site moves to another URL, update `og:url`, `og:image`, `twitter:image` and the canonical link.
+`index.html` carries Open Graph and Twitter Card metadata that points to `https://good-deeds-salit.github.io/vouchers/` and to the 1200×630 preview image `assets/images/og-preview-2.jpg` (the fair version without its date line; a new file name so that messaging apps fetch it again). If the site moves to another URL, update `og:url`, `og:image`, `twitter:image` and the canonical link. The page has no share button of its own (removed after the fair).

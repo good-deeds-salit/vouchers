@@ -1,9 +1,11 @@
 // Builds the compact voucher previews from voucher data. Uses DOM APIs and textContent only.
 import { el, nameElement } from "./dom.js";
 import { createOfferBlock } from "./offer.js";
+import { isSoldOut } from "./availability.js";
 
 export function createVoucherCard(voucher, onOpen) {
-  const card = el("button", "voucher-card");
+  // A sold-out card is only greyed: it stays a normal, openable button.
+  const card = el("button", isSoldOut(voucher) ? "voucher-card voucher-card--sold-out" : "voucher-card");
   card.type = "button";
   card.setAttribute("aria-haspopup", "dialog");
   card.dataset.voucherId = voucher.id;
