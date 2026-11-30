@@ -41,9 +41,10 @@
   color: var(--ink-soft);
 }
 
+/* One line per charity: the text scales down a little on narrow phones so that each name fits. */
 .donation-banner__charity {
   margin-top: 0.15rem;
-  font-size: 1.05rem;
+  font-size: clamp(0.8rem, 4.1vw, 1.05rem);
   font-weight: 700;
   color: var(--gold-dark);
 }

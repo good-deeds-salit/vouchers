@@ -4,8 +4,6 @@ import { el, icon, nameElement, plainName } from "./dom.js";
 import { formatDate, phoneHref } from "./format.js";
 import { createOfferBlock } from "./offer.js";
 import { isValidWhatsAppUrl, isValidWebsiteUrl } from "./data.js";
-import { canBuy, isSoldOut, stockLabel } from "./availability.js";
-import { SELLER, contactUrl, purchaseUrl } from "./purchase.js";
 
 const ICONS = {
   whatsapp:
@@ -95,13 +93,6 @@ function buildMeta(voucher) {
   const expiry = el("div", "voucher-dialog__meta-item");
   expiry.append(el("dt", "", "בתוקף עד"), el("dd", "", formatDate(voucher.expirationDate)));
   list.append(expiry);
-  // Sold out: the label also stays in view at the bottom, between the expiration date and the business phone.
-  if (isSoldOut(voucher)) {
-    list.classList.add("voucher-dialog__meta--sold-out");
-    const stock = el("div", "voucher-dialog__meta-item voucher-dialog__meta-stock");
-    stock.append(el("dt", "visually-hidden", "מלאי"), el("dd", "", stockLabel(voucher)));
-    list.append(stock);
-  }
   if (voucher.phone) {
     const phone = el("a", "voucher-dialog__phone");
     phone.href = phoneHref(voucher.phone);
@@ -139,26 +130,6 @@ function buildLocation(voucher) {
   return section;
 }
 
-// How to buy after the fair: Mor's contact details. Not shown for a sold-out voucher.
-function buildContact(voucher) {
-  if (isSoldOut(voucher)) return null;
-  const section = el("section", "voucher-dialog__contact");
-  const link = el("a", "voucher-dialog__contact-phone");
-  link.href = contactUrl();
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.dir = "ltr";
-  link.append(icon(ICONS.whatsapp), el("span", "", SELLER.phoneDisplay));
-  section.append(el("p", "", `לרכישת שוברים פנו ל${SELLER.name}`), link);
-  return section;
-}
-
-// The purchase button, at the very bottom of the details; only while the offer is still available.
-function buildBuy(voucher) {
-  if (!canBuy(voucher)) return null;
-  return externalLink("action-button action-button--whatsapp action-button--buy", purchaseUrl(voucher), ICONS.whatsapp, "לרכישה בוואטסאפ");
-}
-
 function buildActions(voucher) {
   const actions = [];
   if (isValidWebsiteUrl(voucher.website)) {
@@ -187,7 +158,6 @@ export function openVoucher(voucher, trigger) {
   const parts = [
     buildHeader(voucher),
     buildOffer(voucher),
-    buildContact(voucher),
     buildOfferDetails(voucher),
     buildAbout(voucher),
     buildTerms(voucher),
@@ -195,7 +165,7 @@ export function openVoucher(voucher, trigger) {
     buildPhoto(voucher),
   ].filter(Boolean);
   body.replaceChildren(...parts);
-  footer.replaceChildren(...[buildMeta(voucher), buildActions(voucher), buildBuy(voucher)].filter(Boolean));
+  footer.replaceChildren(...[buildMeta(voucher), buildActions(voucher)].filter(Boolean));
   scrollArea.scrollTop = 0;
   document.body.classList.add("modal-open");
   dialog.showModal();

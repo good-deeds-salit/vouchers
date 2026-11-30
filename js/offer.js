@@ -2,7 +2,6 @@
 // Everything comes from the voucher data: the offer text, voucherValue and discountedPrice.
 import { el } from "./dom.js";
 import { formatShekel } from "./format.js";
-import { isSoldOut, stockLabel } from "./availability.js";
 
 const AMOUNT = /\d[\d,.]*\s?(?:₪|ש["״]ח)/; // the shekel amount written inside the offer text, e.g. "100 ₪" or "100 ש״ח"
 
@@ -47,11 +46,11 @@ export function splitOffer(offerText) {
   };
 }
 
-// Returns the nodes: description line(s), the large value received, the price paid and the stock label.
+// Returns the nodes: description line(s), the large value received and the price paid. No stock or quantity is shown.
 // `prefix` is the BEM block name of the caller (e.g. "voucher-card").
 export function createOfferBlock(voucher, prefix) {
   const { lead, tail } = splitOffer(voucher.offer);
-  // The offer text (top) and the pricing group (value, price, quantity) are separate blocks, so the pricing group can
+  // The offer text (top) and the pricing group (value and price) are separate blocks, so the pricing group can
   // be aligned at the same position across cards however long the text above it is.
   const nodes = [];
   if (lead) nodes.push(leadNode(lead, `${prefix}__lead`));
@@ -70,12 +69,6 @@ export function createOfferBlock(voucher, prefix) {
   );
   price.append(el("span", `${prefix}__price-label`, "מחיר השובר:"), line);
   group.push(price);
-
-  // Stock after the fair (a one-time update, not live): how many are left, or a sold-out label. Unknown: no label.
-  const label = stockLabel(voucher);
-  if (label !== null) {
-    group.push(el("span", isSoldOut(voucher) ? `${prefix}__quantity ${prefix}__quantity--sold-out` : `${prefix}__quantity`, label));
-  }
 
   if (typeof voucher.originalValue === "number") {
     const original = el("span", `${prefix}__original`);
