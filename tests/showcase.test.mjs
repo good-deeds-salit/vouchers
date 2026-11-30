@@ -57,7 +57,7 @@ test("no stock labels, purchase button or purchase contact anywhere in the site 
 });
 
 test("header: the exact thank-you texts, with the title and the business acknowledgment unchanged", () => {
-  assert.deepEqual(texts("site-intro"), ["תודה לכל מי שלקח חלק בעשיית הטוב! ❤️"]);
+  assert.deepEqual(texts("site-intro"), ["תודה לכל מי שלקח חלק בעשיית הטוב!"]);
   assert.deepEqual(texts("site-intro-extra"), [
     "המכירה הסתיימה. תודה לכל העסקים שתרמו בנדיבות ולכל הרוכשים שבזכותם הצלחנו לגייס תרומה למטרה חשובה.",
     "כל השוברים, המוצרים והשירותים נתרמו באהבה גדולה על ידי העסקים המופיעים מטה",
